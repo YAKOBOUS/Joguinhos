@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palavrinhas</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:#FFFDF7;color:#1E293B;font-family:Verdana,sans-serif;letter-spacing:.07em;text-align:center}
+main{max-width:480px;margin:auto}
+button{font:inherit;font-weight:bold;border:2px solid #E2D9C5;border-radius:18px;background:#fff;color:inherit;padding:14px;box-shadow:0 4px 0 #E2D9C5}
+.big{width:100%;margin-top:12px;background:#059669;border-color:#065F46;color:#fff;font-size:20px}
+.row{display:flex;gap:8px;margin:10px 0}.row button{flex:1;padding:12px 4px;font-size:13px}
+#opts{display:grid;gap:12px}#opts button{font-size:30px;padding:20px}
+#opts .ok{background:#DCFCE7;border-color:#16A34A}#opts .no{opacity:.4;pointer-events:none}
+.box{background:#FFF9EB;border:2px solid #FCD34D;border-radius:18px;padding:16px;margin:12px 0;font-weight:bold}
+#msg{min-height:44px;margin-top:12px;font-weight:bold}
+pre{text-align:left;white-space:pre-wrap;background:#F1F5F9;border-radius:12px;padding:12px;font-size:12px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// S = sílabas simples (maioria); D = um pouco mais difíceis
+const LISTAS={"ser m": "gato rato pato sapo lobo galo peru tatu mico bode cavalo camelo macaco menino vovô bebê dono piloto pirata mago neto boneco marujo tucano jacaré urubu javali gorila puma siri pelicano médico amigo colega gari nenê garoto marido judoca", "ser f": "gata rata pata sapa vaca loba macaca foca mula arara boneca fada menina vovó neta dona coruja ema barata raposa cadela camela capivara sucuri jararaca lula perereca gazela madame babá garota amiga aluna", "comida m": "bolo suco coco figo pepino nabo picolé bife ovo café purê caramelo kibe caju cará tomate abacate pirulito fubá canudo", "comida f": "banana batata salada pipoca uva pera sopa bala amora jaca abóbora rúcula canela farofa cocada rapadura jujuba ricota vitamina limonada bebida salame nata fava lima batida comida", "objeto m": "dado copo pote sino fogo apito remo cubo peteca sapato boné sofá mapa recado selo bule ralo saco pacote casaco pijama tapete vaso cabide dominó tubo cano cabo aro nó leme boleto canivete binóculo sabonete rodo pano reco novelo veludo tijolo parafuso alicate arame pino jipe patinete bote", "objeto f": "bola bota mala vela luva moto nave faca cama mesa pipa sacola caneta panela janela roda fita gaveta caneca rede seta capa maleta vara sela buzina nota tela foto lupa fivela cola camisola camiseta botina", "lugar m": "lago mato buraco vale pico beco", "lugar f": "casa sala loja mata toca avenida copa cabana oca savana duna colina vila arena capela bodega bica", "natureza m": "sereno cometa solo rubi aroma ipê", "natureza f": "lama rosa neve maré gota pepita pérola jabuticaba tulipa", "acao x": "pula come bebe seca pega joga nada rema fala cala mira pisa rola desata liga apaga bate rala mama ri abana late bale pedala navega cava rega poda suja tira leva paga ama adora zela ajuda cura mede pesa soma divide apita pilota atira segura para fica vive sacode rebola", "qual x": "bonito novo fofo mole duro liso seco sujo rápido mudo sapeca peludo careca guloso corajoso famoso mimoso amoroso sabido amado colorido fino leve pesado azedo cozido maduro amarelo rosado caramelado apagado", "extra x": "aba abano acaba afaga afina afoga alaga alisa anima anota apara arada ata ativa atola avisa baba bafo baliza bananada bata batuca beca bico bigode bitoca boca bocado bolada bolota cabelo caberá cada cafuné calo camada camarote cana canaleta caneco capote cara caraca careta carona casulo cata cavaco cavado cavalete colo coluna cone cova cubano cuco dama data dedo depósito desejo dica dinamite dita doca domina dote fabuloso fadiga fato favela favo feno fera figura fila filé fina fofoca fome fuga furo futuro gado gaga gago galera gola gole goma gomo gude gula guri jabota jabuti jacu jaleco jato java jazida jogada jogo judô juba junino juro lado laje lapidado latido lavabo legume limo limite lisura lodo lume luminoso luta maca maratona medida medo melado metade metido mimado mimo mina mito moda modelo mofo mola moleza molejo morado motoca muleta mulata musa namoro nativo nele nina ninado ninada nome novato novela novidade nuca pacato pacu pagode pala paleta palete palito panado pane papada papo parada parede parafina paralelo patada patavina patota pecado pedido pele peleja pelo pelota pena perito peroba peruca pesadelo peso picada picape pifado pinote pipeta pisada piso pitada pitoco pituca pivô polida pomada pulo pupa pupila pureza puro rabada rabanete rabo rajada ramada ramo rapé rasa raso rebate rebite rebobina rebolado redoma reduto regata rego relato relevo remoto renovo reparo repeteco resina resumo retina retiro reto revide rico rifa rijo rima risada riso risoto robô rodada rodela rogado roleta rolo ruga rumo sabe sacada safári safira saga saleta salina saliva sebo seda sede sega seguro seleta semana senado serena silada sina sineta sinuca sirene sisudo soda soja sola solado sonata soneca soneto sonoro sopapo subida sucata sufoco sumido sururu tabaco tabuleta tacada taco tala tapa tapera tapume tarefa tarifa tatame tataravô telefone tema temido teto tevê tico tijela time tímido tina tipo tirada tiro título tocado toco toda toga tomada tomara tônico topada topete tópico topo tora toró túnica tupi tutano uma umidade unido uru urutu usado usina uso vagalume vala valeta vareta velado vera vira virada visita viva vivo volume vomita voto zaga zebu zelo zero peneira escada estudo apelido uivo xerife peteleco sapateiro goiabada laranjada rabanada feijoada panetone mamadeira avô capacete boliche sorvete cadeado xícara polvo marmelada foguete girafa pavio lanterna violino", "acao2 x": "pulava lavava secava pegava jogava nadava remava falava mirava pisava rodava colava apagava tocava ralava mamava abafava mugava pedalava navegava caçava cavava regava podava sujava tirava botava levava pagava ajudava curava medava pesava somava acabava anotava parava ficava morava casava rebolava sacodava apitava alisava pulado lavado secado pegado jogado nadado remado falado mirado pisado rodado colado ralado mamado abafado mugado pedalado navegado caçado regado podado sujado tirado botado levado pagado ajudado curado medado somado acabado anotado parado ficado casado sacodado apitado alisado pulada lavada secada pegada nadada remada falada mirada colada apagada tocada ralada mamada abafada mugada pedalada navegada caçada cavada regada podada sujada botada levada pagada ajudada curada medada pesada somada acabada anotada ficada morada casada rebolada sacodada apitada alisada amada amava mudado mudada mudava ligado ligada ligava usada usava trocado trocada trocava limado limada limava tomado tomava copado copada copava ditado ditada ditava notado notada notava pulamos jogamos pegamos nadamos lavamos ficamos paramos ligamos tocamos levamos damos"};
+const DIFICEIS={"acao x": "coa doa mia sai soa voa abre acha caça gira mexe muge olha puxa acena busca chega chora colhe corre deita dobra dorme fecha ganha lambe limpa molha morde narra perde pesca pinta senta solta sonha sorri tosse varre vende veste viaja volta zumbe", "comida m": "chá mel pão sal alho atum óleo cacau caldo caqui creme leite limão mamão melão milho miolo pudim", "lugar f": "rua baia baía ilha roça beira feira fonte gruta horta lagoa pista ponte praia praça", "lugar m": "mar rio cais poço", "natureza f": "lua luz erva flor onda poça raiz água", "natureza m": "céu dia sol cipó frio grão ouro raio", "objeto f": "pia boia isca joia meia peça saia", "objeto m": "baú fio anel arco gibi ioiô laço peão pião", "qual x": "cru alto azul bege doce feio roxo", "ser f": "leoa moça onça égua", "ser m": "boi rei tio ator juiz", "comida f": "broa ceia maçã romã aveia carne couve fatia fruta janta manga massa torta vagem"};
+const BANCO=[];
+for(const [L,d] of [[LISTAS,0],[DIFICEIS,1]])for(const [k,l] of Object.entries(L)){const [cat,gen]=k.split(' ');for(const w of l.split(' '))BANCO.push({w,cat,gen,d});}
+const CHAVE='palavrinhas_1000_sight_v3';
+let S={stars:{}},fila,i,res,erros,ini;
+try{S=JSON.parse(localStorage.getItem(CHAVE))||S}catch(e){}
+S.stars=S.stars||{};
+const salvar=()=>{try{localStorage.setItem(CHAVE,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const UP=s=>s.toUpperCase();
+const mistura=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const memorizadas=()=>BANCO.filter(x=>S.stars[x.w]>=2).length;
+const silabas=w=>w.match(/[^aeiouáàâãéêíóôõú]*[aeiouáàâãéêíóôõú]/gi)||[w];
+function falar(t,v=.85){
+  if(!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=v;speechSynthesis.speak(u);
+}
+function inicio(){
+  $('app').innerHTML=`<h1>📚 Palavrinhas</h1><div class="box">⭐ ${memorizadas()} / ${BANCO.length} memorizadas</div><button class="big" onclick="comecar()">▶️ JOGAR</button>`;
+}
+function comecar(){
+  const pega=(d,n)=>{const l=BANCO.filter(x=>x.d===d&&!(S.stars[x.w]>=2));return mistura(l.length<n?BANCO.filter(x=>x.d===d):l).slice(0,n)};
+  const um=c=>mistura(BANCO.filter(x=>x.d===0&&x.cat===c&&!(S.stars[x.w]>=2))).slice(0,1);
+  const base=[...um('ser'),...um('comida')];
+  fila=mistura([...base,...pega(0,10).filter(x=>!base.includes(x)).slice(0,8-base.length),...pega(1,2)]);i=0;res=[];mostrar();
+}
+function mostrar(){
+  const p=fila[i];erros=[];ini=Date.now();
+  $('app').innerHTML=`<b>${i+1} / ${fila.length}</b><div class="row"><button onclick="falar(fila[i].w)">🔊 Ouvir</button><button onclick="falar(fila[i].w,.55)">🐢 Devagar</button><button onclick="pedacos()">💡 Sílabas</button></div><div id="bolas"></div><div id="opts"></div><div id="msg"></div>`;
+  const outras=mistura(BANCO.filter(x=>x.d===p.d&&x.w!==p.w&&Math.abs(x.w.length-p.w.length)<=1)).slice(0,3);
+  for(const o of mistura([p,...outras])){
+    const b=document.createElement('button');b.textContent=UP(o.w);
+    b.onclick=()=>escolher(o.w,b);$('opts').appendChild(b);
+  }
+  setTimeout(()=>falar(p.w),200);
+}
+function pedacos(){
+  const s=silabas(fila[i].w);
+  $('bolas').textContent=s.map(()=>'🔵').join(' — ');
+  falar(s.join('... '),.6);
+}
+function escolher(w,b){
+  const p=fila[i];
+  if(w!==p.w){
+    b.className='no';erros.push(w);
+    $('msg').textContent=`Essa é ${UP(w)}. Ouça de novo!`;falar(p.w,.6);return;
+  }
+  b.className='ok';
+  for(const x of $('opts').children)x.disabled=true;
+  S.stars[p.w]=erros.length?0:Math.min(2,(S.stars[p.w]||0)+1);salvar();
+  $('msg').textContent=erros.length?'👏 Isso aí! Acertou!':'✅ Muito bem! De primeira!';
+  res.push({...p,erros,seg:Math.max(1,Math.round((Date.now()-ini)/1000))});
+  setTimeout(()=>{++i<fila.length?mostrar():fim()},900);
+}
+// Frase curta, também de sílabas simples, com palavras da rodada
+const VERBOS={
+ comida:'come pega leva paga lava rala mexe pede separa divide cata mede pica coloca tira devora salva evita bota deseja',
+ objeto:'pega usa joga gira segura puxa vira roda bota cola tapa suja seca aluga agita apaga liga sacode rola abana lixa fura bate toca pesa atira',
+ lugar:'fica pula nada joga mora vive rema voa pedala rola rebola para vaga boceja samba',
+ natureza:'adora ama mira repara nota imita cita copia anota deseja'
+};
+const sorteia=l=>{const v=l.split(' ');return v[Math.floor(Math.random()*v.length)]};
+function frase(){
+  const acha=c=>mistura(res.filter(r=>r.cat===c))[0];
+  const art=r=>(r.gen==='f'?'a ':'o ')+r.w;
+  const na=r=>(r.gen==='f'?'na ':'no ')+r.w;
+  const s=acha('ser'),c=acha('comida'),o=acha('objeto'),l=acha('lugar'),n=acha('natureza');
+  const op=[];
+  if(s&&c)op.push(`${art(s)} ${sorteia(VERBOS.comida)} ${art(c)}`);
+  if(s&&o)op.push(`${art(s)} ${sorteia(VERBOS.objeto)} ${art(o)}`);
+  if(s&&l)op.push(`${art(s)} ${sorteia(VERBOS.lugar)} ${na(l)}`);
+  if(s&&n)op.push(`${art(s)} ${sorteia(VERBOS.natureza)} ${art(n)}`);
+  if(!op.length&&o&&l)op.push(`${art(o)} fica ${na(l)}`);
+  return op.length?UP(mistura(op)[0])+'.':UP(res.slice(0,3).map(r=>r.w).join(', '))+'.';
+}
+function fim(){
+  const n=res.length,bons=res.filter(r=>!r.erros.length).length,pct=Math.round(bons/n*100),f=frase();
+  const media=Math.round(res.reduce((a,r)=>a+r.seg,0)/n);
+  const lentas=[...res].sort((a,b)=>b.seg-a.seg).slice(0,2).map(r=>r.w).join(', ');
+  const d=new Date(),z=x=>String(x).padStart(2,'0');
+  const rel=['📚 *Palavrinhas — relatório*',`📅 ${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`,'',
+    `✅ De primeira: ${bons} de ${n} (${pct}%)`,`⏱️ Tempo médio por palavra: ${media}s`,`⭐ Memorizadas: ${memorizadas()} / 1.000`,'','*Palavra por palavra*',
+    ...res.map(r=>r.erros.length?`🔁 ${r.w} — ${r.erros.length+1} tentativas, ${r.seg}s (trocou por: ${r.erros.join(', ')})`:`✅ ${r.w} — de primeira, ${r.seg}s`),
+    '',`🐢 Mais demoradas: ${lentas}`,`🗣️ Frase: *“${f}”*`].join('\n');
+  $('app').innerHTML=`<h2>🏆 Muito bem!</h2><div class="box"><div style="font-size:26px">${f}</div><button onclick="falar(this.previousElementSibling.textContent)">🔊 Ouvir</button></div><button class="big" id="zap">📲 Enviar Relatório no WhatsApp</button><button class="big" id="copia">📋 Copiar Relatório</button><p>Relatório para o papai:</p><pre></pre><button class="big" onclick="comecar()">▶️ JOGAR DE NOVO</button>`;
+  document.querySelector('pre').textContent=rel;
+  $('zap').onclick=()=>window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(rel),'_blank');
+  $('copia').onclick=()=>{
+    const t=document.createElement('textarea');t.value=rel;document.body.appendChild(t);t.select();
+    document.execCommand('copy');t.remove();$('copia').textContent='✅ Copiado!';
+  };
+}
+inicio();
+</script>
+</body>
+</html>
